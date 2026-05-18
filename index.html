@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HEAD BUTT — Vintage Football Archive</title>
+<meta name="description" content="Vintage football kits curated for those who understand the game beyond the pitch. Authenticated, catalogued, and given the story they deserve. Based in Barcelona.">
+<meta property="og:title" content="HEAD BUTT — Vintage Football Archive">
+<meta property="og:description" content="Every shirt is a story. Every badge is a battle. Rare vintage football kits — authenticated and curated.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/editorial-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HEAD BUTT — Vintage Football Archive">
+<meta name="twitter:description" content="Every shirt is a story. Every badge is a battle.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23298E3A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='14' fill='white'%3EHB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
@@ -60,6 +69,58 @@
     opacity: 0.5;
   }
 
+  
+  /* ─── MOBILE MENU ─── */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px; height: 36px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .hamburger span {
+    display: block;
+    height: 1.5px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 64px; left: 0; right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    z-index: 99;
+    flex-direction: column;
+    padding: 1.5rem 2rem;
+    gap: 0;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.2s;
+  }
+  .mobile-menu a:last-child { border-bottom: none; }
+  .mobile-menu a:hover, .mobile-menu a.active { color: var(--green); }
+  @media (max-width: 768px) {
+    .nav-links { display: none !important; }
+    .hamburger { display: flex; }
+  }
+
   /* ─── NAV ─── */
   nav {
     position: fixed;
@@ -90,9 +151,11 @@
     display: flex; align-items: center; justify-content: center;
     overflow: hidden;
     border: none;
+    box-shadow: none;
+    outline: none;
     flex-shrink: 0;
   }
-  .logo-circle img { width: 115%; height: 115%; object-fit: cover; object-position: 50% 45%; filter: none; }
+  .logo-circle img { width: 115%; height: 115%; object-fit: cover; object-position: 50% 45%; filter: none; border: none; box-shadow: none; outline: none; }
   .logo-text { line-height: 1; }
   .logo-sub { font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: 0.2em; opacity: 0.5; text-transform: uppercase; }
   .nav-links { display: flex; align-items: center; gap: 2rem; }
@@ -571,6 +634,20 @@
     transition: all 0.2s;
   }
   .btn-add:hover { background: var(--text); color: var(--bg); }
+  .btn-wish {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted);
+    font-size: 1rem;
+    transition: all 0.2s;
+    line-height: 1;
+  }
+  .btn-wish:hover { border-color: var(--red); color: var(--red); }
+  .btn-wish.wished { border-color: var(--red); color: var(--red); background: rgba(200,0,30,0.08); }
   .product-card-overlay {
     position: absolute;
     inset: 0;
@@ -1035,6 +1112,47 @@
     .admin-grid { grid-template-columns: 1fr; }
     .admin-stats-grid { grid-template-columns: repeat(2, 1fr); }
   }
+
+  /* ─── WHATSAPP BUTTON ─── */
+  .whatsapp-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: #25D366;
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    z-index: 150;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    font-size: 1.5rem;
+  }
+  .whatsapp-btn:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.55); }
+  .whatsapp-tooltip {
+    position: fixed;
+    bottom: 2rem;
+    right: 5.5rem;
+    background: var(--text);
+    color: var(--bg);
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 150;
+  }
+  .whatsapp-btn:hover + .whatsapp-tooltip { opacity: 1; }
+  @media (max-width: 768px) {
+    .whatsapp-btn { bottom: 1.2rem; right: 1.2rem; width: 50px; height: 50px; }
+  }
 </style>
 </head>
 <body>
@@ -1067,7 +1185,16 @@
       <span></span><span></span><span></span>
     </div>
   </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#shop">Shop</a>
+    <a href="editorial.html">Editorial</a>
+    <a href="blog.html">Blog</a>
+    <a href="about.html">About</a>
+</div>
 
 <!-- PAGES -->
 <div id="page-home" class="page active">
@@ -1139,6 +1266,14 @@
 
     <!-- FILTER BAR -->
     <div class="filter-bar" id="filter-bar">
+      <div class="filter-group">
+        <span class="filter-label">Size</span>
+        <button class="filter-chip active" data-filter-size="all" onclick="filterSize('all', this)">All</button>
+        <button class="filter-chip" data-filter-size="S" onclick="filterSize('S', this)">S</button>
+        <button class="filter-chip" data-filter-size="M" onclick="filterSize('M', this)">M</button>
+        <button class="filter-chip" data-filter-size="L" onclick="filterSize('L', this)">L</button>
+        <button class="filter-chip" data-filter-size="XL" onclick="filterSize('XL', this)">XL</button>
+      </div>
       <div class="filter-group">
         <span class="filter-label">Era</span>
         <button class="filter-chip active" data-filter="all" onclick="filterProducts('all', this)">All</button>
@@ -1634,35 +1769,35 @@ const defaultProducts = [
     desc: 'The Bundesliga title season. Gomez scored 41 goals that year — one of the most prolific striker seasons in German football history. This shirt carries that weight.',
     price: 145, era: '10s', league: 'bundesliga',
     badge: 'rare', img: 'images/product-2.webp',
-    condition: 'Excellent'
+    condition: 'Excellent', sizes: ['S','M','L']
   },
   {
     id: 2, name: 'Boca Juniors 2005 Centenary Home',
     desc: '100 years of La Bombonera. The centenary crest, the yellow sash, the Goodyear badge. Buenos Aires in fabric form.',
     price: 110, era: '00s', league: 'sudamerica',
     badge: '', img: 'images/product-3.webp',
-    condition: 'Mint'
+    condition: 'Mint', sizes: ['M','L','XL']
   },
   {
     id: 3, name: 'LA Galaxy 2015/16 Away — Gerrard 8',
     desc: "Gerrard's American chapter. The last chapter. A white kit on a California pitch, the number 8 on the back of a European legend who chose sunsets over silverware.",
     price: 130, era: '10s', league: 'mls',
     badge: 'new', img: 'images/product-4.webp',
-    condition: 'Mint'
+    condition: 'Mint', sizes: ['S','M']
   },
   {
     id: 4, name: 'Inter Milan 2004/05 Home — Adriano Era',
     desc: 'The Pirelli years. Blue and black stripes that defined an era. Adriano at his peak. The Fenomeno of São Paulo reborn in Milan.',
     price: 165, era: '00s', league: 'serie-a',
     badge: 'rare', img: 'images/product-5.webp',
-    condition: 'Good'
+    condition: 'Good', sizes: ['M','L']
   },
   {
     id: 5, name: 'Manchester United 2004/05 Away — Ronaldo 7',
     desc: 'Before Madrid. Before the Ballon d\'Or. This blue shirt is a document of potential — the boy who became the machine.',
     price: 180, era: '00s', league: 'premier',
     badge: 'rare', img: 'images/product-6.webp',
-    condition: 'Excellent'
+    condition: 'Excellent', sizes: ['S','M','L','XL']
   }
 ];
 
@@ -1735,7 +1870,24 @@ function scrollToSection(id) {
 }
 
 // ─── THEME ───
-function toggleTheme() {
+
+  function toggleMobileMenu() {
+    const btn = document.getElementById('hamburger');
+    const menu = document.getElementById('mobile-menu');
+    btn.classList.toggle('open');
+    menu.classList.toggle('open');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  }
+  // Close mobile menu on link click
+  document.querySelectorAll('#mobile-menu a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('hamburger').classList.remove('open');
+      document.getElementById('mobile-menu').classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  function toggleTheme() {
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
   document.documentElement.setAttribute('data-theme', isDark ? '' : 'dark');
 }
@@ -1743,6 +1895,7 @@ function toggleTheme() {
 // ─── PRODUCTS ───
 let currentFilter = 'all';
 let currentLeague = '';
+let currentSize = 'all';
 let editingProductId = null;
 
 function renderProducts(products) {
@@ -1768,13 +1921,16 @@ function renderProducts(products) {
           <div class="product-card-tags">
             <span class="tag">${p.era}</span>
             <span class="tag">${p.league}</span>
-            <span class="tag">${p.condition || 'Good'}</span>
+            ${p.sizes ? p.sizes.map(s => `<span class="tag">${s}</span>`).join('') : ''}
           </div>
           <div class="product-card-name">${p.name}</div>
           <div class="product-card-desc">${p.desc.substring(0, 80)}...</div>
           <div class="product-card-footer">
             <div class="product-price">€${p.price}</div>
-            <button class="btn-add" onclick="event.stopPropagation();addToCart(${p.id})">+</button>
+            <div style="display:flex;gap:6px;align-items:center">
+              <button class="btn-wish ${isWished(p.id) ? 'wished' : ''}" onclick="event.stopPropagation();toggleWish(${p.id}, this)" title="Save">♡</button>
+              <button class="btn-add" onclick="event.stopPropagation();addToCart(${p.id})">+</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1801,11 +1957,19 @@ function filterLeague(league, btn) {
   applyFilters();
 }
 
+function filterSize(size, btn) {
+  currentSize = size;
+  document.querySelectorAll('[data-filter-size]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilters();
+}
+
 function applyFilters() {
   const search = document.getElementById('search-input')?.value.toLowerCase() || '';
   let filtered = store.products;
   if (currentFilter !== 'all') filtered = filtered.filter(p => p.era === currentFilter);
   if (currentLeague) filtered = filtered.filter(p => p.league === currentLeague);
+  if (currentSize !== 'all') filtered = filtered.filter(p => p.sizes && p.sizes.includes(currentSize));
   if (search) filtered = filtered.filter(p => p.name.toLowerCase().includes(search));
   renderProducts(filtered);
 }
@@ -2163,6 +2327,30 @@ function toggleMobileNav() {
 
 // ─── TOAST ───
 
+
+// ─── WISHLIST ───
+function getWishlist() {
+  return JSON.parse(localStorage.getItem('hb_wish') || '[]');
+}
+function isWished(id) {
+  return getWishlist().includes(id);
+}
+function toggleWish(id, btn) {
+  const list = getWishlist();
+  const idx = list.indexOf(id);
+  if (idx === -1) {
+    list.push(id);
+    btn.textContent = '♥';
+    btn.classList.add('wished');
+    showToast('Saved to wishlist');
+  } else {
+    list.splice(idx, 1);
+    btn.textContent = '♡';
+    btn.classList.remove('wished');
+  }
+  localStorage.setItem('hb_wish', JSON.stringify(list));
+}
+
 function openCheckoutModal() {
   const modal = document.getElementById('checkout-modal');
   modal.style.display = 'flex';
@@ -2278,5 +2466,11 @@ init();
     " onmouseover="this.style.opacity=0.8" onmouseout="this.style.opacity=1">Got it</button>
   </div>
 </div>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a href="https://wa.me/34600000000?text=Hola%2C%20me%20interesa%20un%20kit%20de%20Head%20Butt" target="_blank" rel="noopener" class="whatsapp-btn" title="Contact us on WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.118.554 4.107 1.523 5.832L.057 23.57a.75.75 0 0 0 .923.923l5.739-1.466A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.697 9.697 0 0 1-4.951-1.355l-.355-.212-3.683.941.957-3.584-.231-.368A9.708 9.708 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+</a>
+<div class="whatsapp-tooltip">Chat with us — Barcelona</div>
 </body>
 </html>
