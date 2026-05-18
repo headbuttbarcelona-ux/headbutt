@@ -118,7 +118,16 @@
   .mobile-menu a:hover, .mobile-menu a.active { color: var(--green); }
   @media (max-width: 768px) {
     .nav-links { display: none !important; }
-    .hamburger { display: flex; }
+    .hamburger { display: flex !important; }
+    nav { padding: 0 1rem; gap: 0; }
+    .nav-logo { flex-shrink: 0; min-width: 0; gap: 8px; }
+    .logo-circle { width: 36px; height: 36px; flex-shrink: 0; }
+    .logo-text { font-size: 1.1rem; }
+    .logo-sub { display: none; }
+    .nav-actions { gap: 0.5rem; flex-shrink: 0; }
+    .cart-btn .cart-label { display: none; }
+    .cart-btn .cart-icon { display: block; }
+    .cart-btn { padding: 0 10px; justify-content: center; }
   }
 
   /* ─── NAV ─── */
@@ -856,6 +865,20 @@
   .size-btn:hover, .size-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
   .btn-cart-full { width: 100%; height: 52px; background: var(--green); color: white; border: none; border-radius: 100px; font-family: var(--font-body); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; }
   .btn-cart-full:hover { background: #1f6e2b; }
+
+  .auth-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border: 1px solid rgba(41,142,58,0.3);
+    background: rgba(41,142,58,0.05);
+    border-radius: 6px;
+    margin-bottom: 1.5rem;
+  }
+  .auth-badge-icon { color: var(--green); font-size: 1.1rem; flex-shrink: 0; }
+  .auth-badge-text { font-size: 0.75rem; line-height: 1.4; }
+  .auth-badge-title { font-weight: 700; color: var(--green); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; display: block; }
   .modal-close { position: absolute; top: 1rem; right: 1rem; width: 36px; height: 36px; border-radius: 50%; background: rgba(0,0,0,0.4); border: none; color: white; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; z-index: 5; }
 
   /* ─── CART SIDEBAR ─── */
@@ -1091,12 +1114,9 @@
   .page { display: none; }
   .page.active { display: block; }
 
-  /* ─── MOBILE NAV ─── */
-  .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
-  .nav-hamburger span { width: 24px; height: 2px; background: var(--text); transition: all 0.3s; display: block; }
   @media (max-width: 768px) {
-    .nav-links { display: none; }
-    .nav-hamburger { display: flex; }
+    .hero { min-height: 50vh; height: 50vh; max-height: 50vh; }
+    .hero-bg-img { max-height: 44vh; }
     .hero-title { font-size: clamp(4rem, 18vw, 8rem); }
     .hero-figure { display: none; }
     .hero-stat-row { position: static; margin-top: 2rem; justify-content: flex-start; }
@@ -1159,7 +1179,7 @@
 
 <!-- NAV -->
 <nav>
-  <a href="#" class="nav-logo" onclick="showPage('home')">
+  <a href="#" class="nav-logo">
     <div class="logo-circle">
       <img src="images/logo.png" style="width:85%;height:85%;object-fit:contain">
     </div>
@@ -1178,16 +1198,15 @@
   <div class="nav-actions">
     <button class="btn-icon" onclick="toggleTheme()" title="Toggle dark mode">◐</button>
     <button class="cart-btn" onclick="openCart()">
-      <span>Bag</span>
+      <svg class="cart-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span class="cart-label">Bag</span>
       <div class="cart-count" id="cart-count">0</div>
     </button>
-    <div class="nav-hamburger" onclick="toggleMobileNav()">
+
+    <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
       <span></span><span></span><span></span>
-    </div>
+    </button>
   </div>
-  <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
 </nav>
 <div class="mobile-menu" id="mobile-menu">
   <a href="#shop">Shop</a>
@@ -1258,10 +1277,10 @@
   <section id="shop">
     <div class="section-header">
       <div>
-        <div class="section-eyebrow">Archive Collection</div>
-        <h2 class="section-title">The Shirts</h2>
+        <div class="section-eyebrow" id="txt-shop-eyebrow">Archive Collection</div>
+        <h2 class="section-title" id="txt-shop-title">The Shirts</h2>
       </div>
-      <a href="#" class="btn-link">View all →</a>
+      <a href="#shop" class="btn-link">View all ↓</a>
     </div>
 
     <!-- FILTER BAR -->
@@ -1305,9 +1324,10 @@
   <section id="editorial" style="padding-top:0">
     <div class="section-header">
       <div>
-        <div class="section-eyebrow">Visual Archive</div>
-        <h2 class="section-title">Culture</h2>
+        <div class="section-eyebrow" id="txt-editorial-eyebrow">Visual Archive</div>
+        <h2 class="section-title" id="txt-editorial-title">Culture</h2>
       </div>
+      <a href="editorial.html" class="btn-link">View all →</a>
     </div>
     <div class="editorial-grid" id="editorial-grid">
       <div class="editorial-card tall">
@@ -1340,20 +1360,20 @@
   <!-- STATS -->
   <div class="stats-strip">
     <div>
-      <div class="stat-item-num">200+</div>
-      <div class="stat-item-label">Pieces in Archive</div>
+      <div class="stat-item-num" id="txt-stat1-num">200+</div>
+      <div class="stat-item-label" id="txt-stat1-label">Pieces in Archive</div>
     </div>
     <div>
-      <div class="stat-item-num">1980</div>
-      <div class="stat-item-label">Earliest Piece</div>
+      <div class="stat-item-num" id="txt-stat2-num">1980</div>
+      <div class="stat-item-label" id="txt-stat2-label">Earliest Piece</div>
     </div>
     <div>
-      <div class="stat-item-num">60+</div>
-      <div class="stat-item-label">Clubs Represented</div>
+      <div class="stat-item-num" id="txt-stat3-num">60+</div>
+      <div class="stat-item-label" id="txt-stat3-label">Clubs Represented</div>
     </div>
     <div>
-      <div class="stat-item-num">100%</div>
-      <div class="stat-item-label">Authentic Originals</div>
+      <div class="stat-item-num" id="txt-stat4-num">100%</div>
+      <div class="stat-item-label" id="txt-stat4-label">Authentic Originals</div>
     </div>
   </div>
 
@@ -1361,16 +1381,16 @@
   <section id="about">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center">
       <div>
-        <div class="section-eyebrow">Who We Are</div>
-        <h2 class="section-title" style="margin-bottom:1.5rem">More Than<br>a Shirt</h2>
-        <p style="color:var(--muted);line-height:1.9;margin-bottom:1.5rem;font-size:0.9rem">Head Butt isn't a shop. It's an archive. We collect the garments that carried history — from the terraces of San Siro to the streets of Buenos Aires. Each piece is authenticated, catalogued, and given the narrative it deserves.</p>
-        <p style="color:var(--muted);line-height:1.9;margin-bottom:2rem;font-size:0.9rem">Football is a language of identity. The shirt is its alphabet. When you wear a vintage kit, you wear someone else's memory, someone else's Sunday, someone else's heartbreak. That's what we're selling.</p>
-        <button class="btn-primary" style="background:var(--text);color:var(--bg)">Our Story →</button>
+        <div class="section-eyebrow" id="txt-about-eyebrow">Who We Are</div>
+        <h2 class="section-title" id="txt-about-title" style="margin-bottom:1.5rem">More Than a Shirt</h2>
+        <p id="txt-about-body1" style="color:var(--muted);line-height:1.9;margin-bottom:1.5rem;font-size:0.9rem">Head Butt isn't a shop. It's an archive. We collect the garments that carried history — from the terraces of San Siro to the streets of Buenos Aires. Each piece is authenticated, catalogued, and given the narrative it deserves.</p>
+        <p id="txt-about-body2" style="color:var(--muted);line-height:1.9;margin-bottom:2rem;font-size:0.9rem">Football is a language of identity. The shirt is its alphabet. When you wear a vintage kit, you wear someone else's memory, someone else's Sunday, someone else's heartbreak. That's what we're selling.</p>
+        <a href="about.html" class="btn-primary" style="background:var(--text);color:var(--bg);display:inline-flex;align-items:center;gap:8px">Our Story →</a>
       </div>
       <div style="position:relative">
         <img src="images/product-1.jpg" alt="Football culture" style="width:100%;filter:contrast(1.1) grayscale(0.1)" onerror="this.style.background='var(--surface)'">
         <div style="position:absolute;bottom:1.5rem;left:1.5rem;background:var(--green);color:white;padding:1rem 1.5rem;font-family:var(--font-display);font-size:1.5rem">
-          THE PITCH<br>IS THE CITY
+<span id="txt-about-stamp">THE PITCH<br>IS THE CITY</span>
         </div>
       </div>
     </div>
@@ -1380,10 +1400,10 @@
   <section style="background:var(--surface)">
     <div class="section-header">
       <div>
-        <div class="section-eyebrow">From the Archive</div>
-        <h2 class="section-title">Stories</h2>
+        <div class="section-eyebrow" id="txt-blog-eyebrow">From the Archive</div>
+        <h2 class="section-title" id="txt-blog-title">Stories</h2>
       </div>
-      <a href="#" class="btn-link" onclick="showPage('blog')">All posts →</a>
+      <a href="blog.html" class="btn-link">All posts →</a>
     </div>
     <div class="blog-grid" id="home-blog-grid">
       <!-- injected -->
@@ -1415,32 +1435,33 @@
           <div class="logo-sub">Vintage Archive</div>
         </div>
       </div>
-      <p class="footer-brand-desc">Every shirt is a story. Every badge is a battle. Vintage football kits curated for those who understand the game beyond the pitch.</p>
+      <p class="footer-brand-desc" id="txt-footer-tagline">Every shirt is a story. Every badge is a battle. Vintage football kits curated for those who understand the game beyond the pitch.</p>
     </div>
     <div>
       <div class="footer-col-title">Shop</div>
       <ul class="footer-links">
-        <li><a href="#">All Kits</a></li>
-        <li><a href="#">By Decade</a></li>
-        <li><a href="#">By League</a></li>
-        <li><a href="#">Rare Pieces</a></li>
-        <li><a href="#">Sale</a></li>
+        <li><a href="#shop">All Kits</a></li>
+        <li><a href="#shop">By Decade</a></li>
+        <li><a href="#shop">By League</a></li>
+        <li><a href="#shop">Rare Pieces</a></li>
+        <li><a href="#shop">Sale</a></li>
       </ul>
     </div>
     <div>
       <div class="footer-col-title">Info</div>
       <ul class="footer-links">
-        <li><a href="#">About</a></li>
-        <li><a href="#">Authenticity</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="about.html">Authenticity</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="editorial.html">Editorial</a></li>
         <li><a href="#">Shipping</a></li>
         <li><a href="#">Returns</a></li>
-        <li><a href="#">Size Guide</a></li>
       </ul>
     </div>
     <div>
       <div class="footer-col-title">Contact</div>
       <ul class="footer-links">
-        <li><a href="#">headbuttbarcelona@gmail.com</a></li>
+        <li><a href="#" id="txt-footer-email">headbuttbarcelona@gmail.com</a></li>
         <li><a href="#">Instagram</a></li>
         <li><a href="#">TikTok</a></li>
         <li><a href="#">Depop</a></li>
@@ -1448,7 +1469,7 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <span class="footer-copy">© 2024 HEAD BUTT VINTAGE — ALL RIGHTS RESERVED</span>
+    <span class="footer-copy" id="txt-footer-copy">© 2024 HEAD BUTT VINTAGE — ALL RIGHTS RESERVED</span>
     <div class="footer-social">
       <a href="#" title="Instagram">IG</a>
       <a href="#" title="TikTok">TT</a>
@@ -1466,6 +1487,7 @@
       <div class="modal-tags" id="modal-tags"></div>
       <h2 class="modal-name" id="modal-name"></h2>
       <p class="modal-story" id="modal-story"></p>
+      <div id="modal-auth"></div>
       <div class="modal-price-row">
         <div class="modal-price" id="modal-price"></div>
       </div>
@@ -1687,55 +1709,80 @@
 
       <!-- SETTINGS ADMIN -->
       <div class="admin-section" id="admin-settings">
-        <div class="admin-grid">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem">
+
+          <!-- HOMEPAGE SECTIONS -->
           <div class="admin-card">
-            <div class="admin-card-title">Site Settings</div>
-            <div class="admin-field">
-              <label class="admin-label">Hero Title Line 1</label>
-              <input class="admin-input" id="s-hero1" value="HEAD">
+            <div class="admin-card-title">Shop Section</div>
+            <div class="admin-field"><label class="admin-label">Eyebrow</label><input class="admin-input" id="s-shopEyebrow"></div>
+            <div class="admin-field"><label class="admin-label">Title</label><input class="admin-input" id="s-shopTitle"></div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-title">Editorial Section</div>
+            <div class="admin-field"><label class="admin-label">Eyebrow</label><input class="admin-input" id="s-editorialEyebrow"></div>
+            <div class="admin-field"><label class="admin-label">Title</label><input class="admin-input" id="s-editorialTitle"></div>
+          </div>
+
+          <div class="admin-card" style="grid-column:1/-1">
+            <div class="admin-card-title">About Section (Homepage)</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+              <div class="admin-field"><label class="admin-label">Eyebrow</label><input class="admin-input" id="s-aboutEyebrow"></div>
+              <div class="admin-field"><label class="admin-label">Title</label><input class="admin-input" id="s-aboutTitle"></div>
             </div>
-            <div class="admin-field">
-              <label class="admin-label">Hero Title Line 2</label>
-              <input class="admin-input" id="s-hero2" value="BUTT">
-            </div>
-            <div class="admin-field">
-              <label class="admin-label">Hero Subtitle</label>
-              <textarea class="admin-input admin-textarea" id="s-herosub">Where shirts become stories. Every thread holds a memory, every badge a battle.</textarea>
-            </div>
-            <div class="admin-field">
-              <label class="admin-label">About Text (Short)</label>
-              <textarea class="admin-input admin-textarea" id="s-about">Head Butt isn't a shop. It's an archive. We collect the garments that carried history.</textarea>
-            </div>
-            <div class="admin-field">
-              <label class="admin-label">Contact Email</label>
-              <input class="admin-input" id="s-email" value="headbuttbarcelona@gmail.com">
-            </div>
-            <div class="admin-field">
-              <label class="admin-label">Admin Password</label>
-              <input class="admin-input" type="password" id="s-pwd" placeholder="New password">
-            </div>
-            <div class="admin-btn-row">
-              <button class="btn-admin-save" onclick="saveSettings()">Save Settings</button>
+            <div class="admin-field"><label class="admin-label">Paragraph 1</label><textarea class="admin-input admin-textarea" id="s-aboutBody1"></textarea></div>
+            <div class="admin-field"><label class="admin-label">Paragraph 2</label><textarea class="admin-input admin-textarea" id="s-aboutBody2"></textarea></div>
+            <div class="admin-field"><label class="admin-label">Stamp Text</label><input class="admin-input" id="s-aboutStamp" placeholder="THE PITCH IS THE CITY"></div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-title">Blog Preview Section</div>
+            <div class="admin-field"><label class="admin-label">Eyebrow</label><input class="admin-input" id="s-blogEyebrow"></div>
+            <div class="admin-field"><label class="admin-label">Title</label><input class="admin-input" id="s-blogTitle"></div>
+          </div>
+
+          <!-- STATS STRIP -->
+          <div class="admin-card">
+            <div class="admin-card-title">Stats Strip</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem 1rem">
+              <div class="admin-field"><label class="admin-label">Stat 1 — Number</label><input class="admin-input" id="s-stat1Num"></div>
+              <div class="admin-field"><label class="admin-label">Stat 1 — Label</label><input class="admin-input" id="s-stat1Label"></div>
+              <div class="admin-field"><label class="admin-label">Stat 2 — Number</label><input class="admin-input" id="s-stat2Num"></div>
+              <div class="admin-field"><label class="admin-label">Stat 2 — Label</label><input class="admin-input" id="s-stat2Label"></div>
+              <div class="admin-field"><label class="admin-label">Stat 3 — Number</label><input class="admin-input" id="s-stat3Num"></div>
+              <div class="admin-field"><label class="admin-label">Stat 3 — Label</label><input class="admin-input" id="s-stat3Label"></div>
+              <div class="admin-field"><label class="admin-label">Stat 4 — Number</label><input class="admin-input" id="s-stat4Num"></div>
+              <div class="admin-field"><label class="admin-label">Stat 4 — Label</label><input class="admin-input" id="s-stat4Label"></div>
             </div>
           </div>
+
+          <!-- CHECKOUT MODAL -->
           <div class="admin-card">
-            <div class="admin-card-title">Stats Display</div>
-            <div class="admin-field">
-              <label class="admin-label">Hero Stat — Pieces</label>
-              <input class="admin-input" id="s-stat1" value="200+">
-            </div>
-            <div class="admin-field">
-              <label class="admin-label">Archive Since (Year)</label>
-              <input class="admin-input" id="s-stat2" value="1980">
-            </div>
-            <div class="admin-field">
-              <label class="admin-label">Clubs Represented</label>
-              <input class="admin-input" id="s-stat3" value="60+">
-            </div>
-            <div class="admin-btn-row">
-              <button class="btn-admin-save" onclick="saveSettings()">Save Stats</button>
-            </div>
+            <div class="admin-card-title">Checkout Modal</div>
+            <div class="admin-field"><label class="admin-label">Title</label><input class="admin-input" id="s-checkoutTitle"></div>
+            <div class="admin-field"><label class="admin-label">Description</label><textarea class="admin-input admin-textarea" id="s-checkoutSub" style="min-height:70px"></textarea></div>
+            <div class="admin-field"><label class="admin-label">Store Name</label><input class="admin-input" id="s-checkoutStore"></div>
+            <div class="admin-field"><label class="admin-label">City / Location</label><input class="admin-input" id="s-checkoutCity"></div>
           </div>
+
+          <!-- FOOTER -->
+          <div class="admin-card">
+            <div class="admin-card-title">Footer</div>
+            <div class="admin-field"><label class="admin-label">Tagline</label><textarea class="admin-input admin-textarea" id="s-footerTagline" style="min-height:70px"></textarea></div>
+            <div class="admin-field"><label class="admin-label">Copyright</label><input class="admin-input" id="s-footerCopy"></div>
+          </div>
+
+          <!-- CONTACT & SITE -->
+          <div class="admin-card">
+            <div class="admin-card-title">Contact & Site</div>
+            <div class="admin-field"><label class="admin-label">Email</label><input class="admin-input" id="s-email"></div>
+            <div class="admin-field"><label class="admin-label">WhatsApp Number</label><input class="admin-input" id="s-whatsapp" placeholder="+34600000000"></div>
+            <div class="admin-field"><label class="admin-label">Admin Password</label><input class="admin-input" type="password" id="s-pwd" placeholder="New password"></div>
+          </div>
+
+        </div>
+        <div style="margin-top:1.5rem">
+          <button class="btn-admin-save" onclick="saveSettings()" style="padding:12px 32px;font-size:0.85rem">Save All Settings</button>
         </div>
       </div>
 
@@ -1754,10 +1801,38 @@ let store = {
   cart: [],
   settings: {
     adminPwd: 'headbutt2024',
+    // hero
     hero1: 'HEAD', hero2: 'BUTT',
     heroSub: 'Where shirts become stories. Every thread holds a memory, every badge a battle. Rare vintage football kits curated for those who understand the game beyond the pitch.',
-    about: "Head Butt isn't a shop. It's an archive.",
+    heroStat1: '200+', heroStat2: '40+', heroStat3: '60+',
+    // shop section
+    shopEyebrow: 'Archive Collection', shopTitle: 'The Shirts',
+    // editorial section
+    editorialEyebrow: 'Visual Archive', editorialTitle: 'Culture',
+    // stats strip
+    stat1Num: '200+', stat1Label: 'Pieces in Archive',
+    stat2Num: '1980', stat2Label: 'Earliest Piece',
+    stat3Num: '60+', stat3Label: 'Clubs Represented',
+    stat4Num: '100%', stat4Label: 'Authentic Originals',
+    // about section
+    aboutEyebrow: 'Who We Are', aboutTitle: 'More Than a Shirt',
+    aboutBody1: "Head Butt isn't a shop. It's an archive. We collect the garments that carried history — from the terraces of San Siro to the streets of Buenos Aires. Each piece is authenticated, catalogued, and given the narrative it deserves.",
+    aboutBody2: "Football is a language of identity. The shirt is its alphabet. When you wear a vintage kit, you wear someone else's memory, someone else's Sunday, someone else's heartbreak. That's what we're selling.",
+    aboutStamp: 'THE PITCH IS THE CITY',
+    // blog preview section
+    blogEyebrow: 'From the Archive', blogTitle: 'Stories',
+    // footer
+    footerTagline: 'Every shirt is a story. Every badge is a battle. Vintage football kits curated for those who understand the game beyond the pitch.',
+    footerCopy: '© 2024 HEAD BUTT VINTAGE — ALL RIGHTS RESERVED',
+    // contact
     email: 'headbuttbarcelona@gmail.com',
+    whatsapp: '+34600000000',
+    // checkout modal
+    checkoutTitle: 'Coming Soon Online',
+    checkoutSub: "Online checkout isn't available yet — but you can find us in person. Come visit the archive.",
+    checkoutStore: 'Head Butt Vintage', checkoutCity: 'Barcelona, Spain',
+    // legacy
+    about: "Head Butt isn't a shop. It's an archive.",
     stat1: '200+', stat2: '1980', stat3: '60+'
   }
 };
@@ -1850,6 +1925,7 @@ function init() {
   renderBlogPreviews();
   renderBlogPage();
   updateCartUI();
+  applySettings();
 }
 
 function saveStore() {
@@ -1988,6 +2064,14 @@ function openModal(id) {
   document.getElementById('modal-story').textContent = p.desc;
   document.getElementById('modal-price').textContent = `€${p.price}`;
   document.getElementById('modal-add-btn').onclick = () => { addToCart(id); closeModalBtn(); };
+  document.getElementById('modal-auth').innerHTML = `
+    <div class="auth-badge">
+      <span class="auth-badge-icon">✓</span>
+      <div class="auth-badge-text">
+        <span class="auth-badge-title">Authenticated</span>
+        Verified original. Condition: ${p.condition || 'Good'}. Each piece is inspected and catalogued by hand before listing.
+      </div>
+    </div>`;
   document.getElementById('modal-overlay').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -2065,7 +2149,7 @@ function renderBlogPreviews() {
   const el = document.getElementById('home-blog-grid');
   if (!el) return;
   el.innerHTML = store.blogs.slice(0, 3).map((b, i) => `
-    <div class="blog-card" onclick="showPage('blog')">
+    <div class="blog-card" onclick="window.location.href='blog.html'" style="cursor:pointer">
       <div class="blog-img">
         <img src="${b.img}" alt="${b.title}" loading="lazy" onerror="this.parentElement.style.background='var(--surface)';this.style.display='none'">
         <div class="blog-num">0${i+1}</div>
@@ -2118,6 +2202,7 @@ function checkAdminPwd() {
     document.getElementById('admin-login-screen').style.display = 'none';
     document.getElementById('admin-main').style.display = 'block';
     refreshAdminData();
+    populateSettingsForm();
   } else {
     showToast('Wrong password');
     document.getElementById('admin-pwd').value = '';
@@ -2130,6 +2215,7 @@ function adminTab(name, btn) {
   document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
   document.getElementById('admin-' + name).classList.add('active');
   refreshAdminData();
+  if (name === 'settings') populateSettingsForm();
 }
 
 function refreshAdminData() {
@@ -2296,34 +2382,105 @@ function deleteBlog() {
   showToast('Post deleted');
 }
 
+function g(id) { const el = document.getElementById(id); return el ? el.value : null; }
+function setText(id, val) { const el = document.getElementById(id); if (el && val !== null) el.innerHTML = val; }
+
 function saveSettings() {
-  store.settings.hero1 = document.getElementById('s-hero1').value;
-  store.settings.hero2 = document.getElementById('s-hero2').value;
-  store.settings.heroSub = document.getElementById('s-herosub').value;
-  store.settings.about = document.getElementById('s-about').value;
-  store.settings.email = document.getElementById('s-email').value;
-  store.settings.stat1 = document.getElementById('s-stat1').value;
-  store.settings.stat2 = document.getElementById('s-stat2').value;
-  store.settings.stat3 = document.getElementById('s-stat3').value;
-  const newPwd = document.getElementById('s-pwd').value;
-  if (newPwd) store.settings.adminPwd = newPwd;
-  document.querySelector('.hero-title').innerHTML = store.settings.hero1 + '<br>' + store.settings.hero2;
-  document.querySelector('.hero-subtitle').textContent = store.settings.heroSub;
-  document.getElementById('stat-items').textContent = store.settings.stat1;
+  const s = store.settings;
+  // Read all fields
+  s.shopEyebrow    = g('s-shopEyebrow')    || s.shopEyebrow;
+  s.shopTitle      = g('s-shopTitle')      || s.shopTitle;
+  s.editorialEyebrow = g('s-editorialEyebrow') || s.editorialEyebrow;
+  s.editorialTitle = g('s-editorialTitle') || s.editorialTitle;
+  s.aboutEyebrow   = g('s-aboutEyebrow')   || s.aboutEyebrow;
+  s.aboutTitle     = g('s-aboutTitle')     || s.aboutTitle;
+  s.aboutBody1     = g('s-aboutBody1')     || s.aboutBody1;
+  s.aboutBody2     = g('s-aboutBody2')     || s.aboutBody2;
+  s.aboutStamp     = g('s-aboutStamp')     || s.aboutStamp;
+  s.blogEyebrow    = g('s-blogEyebrow')    || s.blogEyebrow;
+  s.blogTitle      = g('s-blogTitle')      || s.blogTitle;
+  s.stat1Num       = g('s-stat1Num')       || s.stat1Num;
+  s.stat1Label     = g('s-stat1Label')     || s.stat1Label;
+  s.stat2Num       = g('s-stat2Num')       || s.stat2Num;
+  s.stat2Label     = g('s-stat2Label')     || s.stat2Label;
+  s.stat3Num       = g('s-stat3Num')       || s.stat3Num;
+  s.stat3Label     = g('s-stat3Label')     || s.stat3Label;
+  s.stat4Num       = g('s-stat4Num')       || s.stat4Num;
+  s.stat4Label     = g('s-stat4Label')     || s.stat4Label;
+  s.checkoutTitle  = g('s-checkoutTitle')  || s.checkoutTitle;
+  s.checkoutSub    = g('s-checkoutSub')    || s.checkoutSub;
+  s.checkoutStore  = g('s-checkoutStore')  || s.checkoutStore;
+  s.checkoutCity   = g('s-checkoutCity')   || s.checkoutCity;
+  s.footerTagline  = g('s-footerTagline')  || s.footerTagline;
+  s.footerCopy     = g('s-footerCopy')     || s.footerCopy;
+  s.email          = g('s-email')          || s.email;
+  s.whatsapp       = g('s-whatsapp')       || s.whatsapp;
+  const newPwd = g('s-pwd');
+  if (newPwd) s.adminPwd = newPwd;
+  applySettings();
   saveStore();
   showToast('Settings saved');
 }
 
-// ─── MOBILE NAV ───
-function toggleMobileNav() {
-  const links = document.querySelector('.nav-links');
-  if (!links) return;
-  if (links.style.display === 'flex') {
-    links.style.display = 'none';
-  } else {
-    links.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--border);padding:2rem;gap:1.5rem;z-index:99';
-  }
+function populateSettingsForm() {
+  const s = store.settings;
+  const pairs = [
+    ['s-shopEyebrow', s.shopEyebrow], ['s-shopTitle', s.shopTitle],
+    ['s-editorialEyebrow', s.editorialEyebrow], ['s-editorialTitle', s.editorialTitle],
+    ['s-aboutEyebrow', s.aboutEyebrow], ['s-aboutTitle', s.aboutTitle],
+    ['s-aboutBody1', s.aboutBody1], ['s-aboutBody2', s.aboutBody2],
+    ['s-aboutStamp', s.aboutStamp], ['s-blogEyebrow', s.blogEyebrow],
+    ['s-blogTitle', s.blogTitle], ['s-stat1Num', s.stat1Num],
+    ['s-stat1Label', s.stat1Label], ['s-stat2Num', s.stat2Num],
+    ['s-stat2Label', s.stat2Label], ['s-stat3Num', s.stat3Num],
+    ['s-stat3Label', s.stat3Label], ['s-stat4Num', s.stat4Num],
+    ['s-stat4Label', s.stat4Label], ['s-checkoutTitle', s.checkoutTitle],
+    ['s-checkoutSub', s.checkoutSub], ['s-checkoutStore', s.checkoutStore],
+    ['s-checkoutCity', s.checkoutCity], ['s-footerTagline', s.footerTagline],
+    ['s-footerCopy', s.footerCopy], ['s-email', s.email], ['s-whatsapp', s.whatsapp],
+  ];
+  pairs.forEach(([id, val]) => { const el = document.getElementById(id); if (el && val) el.value = val; });
 }
+
+function applySettings() {
+  const s = store.settings;
+  setText('txt-shop-eyebrow', s.shopEyebrow);
+  setText('txt-shop-title', s.shopTitle);
+  setText('txt-editorial-eyebrow', s.editorialEyebrow);
+  setText('txt-editorial-title', s.editorialTitle);
+  setText('txt-about-eyebrow', s.aboutEyebrow);
+  setText('txt-about-title', s.aboutTitle);
+  setText('txt-about-body1', s.aboutBody1);
+  setText('txt-about-body2', s.aboutBody2);
+  setText('txt-about-stamp', s.aboutStamp);
+  setText('txt-blog-eyebrow', s.blogEyebrow);
+  setText('txt-blog-title', s.blogTitle);
+  setText('txt-stat1-num', s.stat1Num);
+  setText('txt-stat1-label', s.stat1Label);
+  setText('txt-stat2-num', s.stat2Num);
+  setText('txt-stat2-label', s.stat2Label);
+  setText('txt-stat3-num', s.stat3Num);
+  setText('txt-stat3-label', s.stat3Label);
+  setText('txt-stat4-num', s.stat4Num);
+  setText('txt-stat4-label', s.stat4Label);
+  setText('txt-checkout-title', s.checkoutTitle);
+  setText('txt-checkout-sub', s.checkoutSub);
+  setText('txt-checkout-store', s.checkoutStore);
+  setText('txt-checkout-city', s.checkoutCity);
+  setText('txt-footer-tagline', s.footerTagline);
+  setText('txt-footer-copy', s.footerCopy);
+  // Email link
+  const emailEl = document.getElementById('txt-footer-email');
+  if (emailEl && s.email) { emailEl.textContent = s.email; emailEl.href = 'mailto:' + s.email; }
+  // WhatsApp link
+  const waBtn = document.querySelector('.whatsapp-btn');
+  if (waBtn && s.whatsapp) waBtn.href = 'https://wa.me/' + s.whatsapp.replace(/\D/g,'') + '?text=Hola%2C%20me%20interesa%20un%20kit%20de%20Head%20Butt';
+  // Hero stats
+  setText('stat-items', s.heroStat1 || s.stat1Num);
+  setText('stat-years', s.heroStat2);
+  setText('stat-clubs', s.heroStat3 || s.stat3Num);
+}
+
 
 // ─── TOAST ───
 
@@ -2418,13 +2575,13 @@ init();
       font-size:1.8rem;
       line-height:1.1;
       margin-bottom:1rem;
-    ">Coming Soon<br>Online</h2>
+    " id="txt-checkout-title">Coming Soon Online</h2>
     <p style="
       font-size:0.85rem;
       color:var(--muted);
       line-height:1.8;
       margin-bottom:2rem;
-    ">Online checkout isn't available yet — but you can find us in person.<br>Come visit the archive.</p>
+    " id="txt-checkout-sub">Online checkout isn't available yet — but you can find us in person. Come visit the archive.</p>
     <div style="
       border:1px solid var(--border);
       padding:1.5rem;
@@ -2443,9 +2600,9 @@ init();
         font-family:var(--font-display);
         font-size:1.3rem;
         margin-bottom:0.4rem;
-      ">Head Butt Vintage</div>
+      " id="txt-checkout-store">Head Butt Vintage</div>
       <div style="font-size:0.85rem;color:var(--muted);line-height:1.7;">
-        Barcelona, Spain<br>
+        <span id="txt-checkout-city">Barcelona, Spain</span><br>
         <span style="color:var(--text)">hello@headbutt.store</span>
       </div>
     </div>

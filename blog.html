@@ -506,7 +506,7 @@
   }
 </style>
 </head>
-<body>
+<body data-page="blog">
 
 <nav>
   <a href="index.html" class="nav-logo">
@@ -664,7 +664,7 @@
           <div class="logo-sub">Vintage Archive</div>
         </div>
       </div>
-      <p class="footer-brand-desc">Every shirt is a story. Every badge is a battle. Vintage football kits curated for those who understand the game beyond the pitch.</p>
+      <p class="footer-brand-desc" id="txt-footer-tagline">Every shirt is a story. Every badge is a battle. Vintage football kits curated for those who understand the game beyond the pitch.</p>
     </div>
     <div>
       <div class="footer-col-title">Shop</div>
@@ -687,7 +687,7 @@
     <div>
       <div class="footer-col-title">Contact</div>
       <ul class="footer-links">
-        <li><a href="#">hello@headbutt.store</a></li>
+        <li><a href="#" id="txt-footer-email">hello@headbutt.store</a></li>
         <li><a href="#">Instagram</a></li>
         <li><a href="#">TikTok</a></li>
         <li><a href="#">Depop</a></li>
@@ -695,7 +695,7 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <span class="footer-copy">© 2024 HEAD BUTT VINTAGE — ALL RIGHTS RESERVED</span>
+    <span class="footer-copy" id="txt-footer-copy">© 2024 HEAD BUTT VINTAGE — ALL RIGHTS RESERVED</span>
     <div class="footer-social">
       <a href="#" title="Instagram">IG</a>
       <a href="#" title="TikTok">TT</a>
@@ -758,5 +758,40 @@
   <svg width="26" height="26" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.118.554 4.107 1.523 5.832L.057 23.57a.75.75 0 0 0 .923.923l5.739-1.466A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.697 9.697 0 0 1-4.951-1.355l-.355-.212-3.683.941.957-3.584-.231-.368A9.708 9.708 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
 </a>
 <div class="whatsapp-tooltip">Chat with us — Barcelona</div>
+
+<script>
+(function() {
+  try {
+    const saved = localStorage.getItem('hb_store');
+    if (!saved) return;
+    const s = JSON.parse(saved).settings;
+    if (!s) return;
+    function st(id, val) { const el = document.getElementById(id); if (el && val) el.innerHTML = val; }
+    // Shared across all pages
+    st('txt-footer-tagline', s.footerTagline);
+    st('txt-footer-copy', s.footerCopy);
+    const emailEl = document.getElementById('txt-footer-email');
+    if (emailEl && s.email) { emailEl.textContent = s.email; emailEl.href = 'mailto:' + s.email; }
+    const waBtn = document.querySelector('.whatsapp-btn');
+    if (waBtn && s.whatsapp) waBtn.href = 'https://wa.me/' + s.whatsapp.replace(/\D/g,'') + '?text=Hola%2C%20me%20interesa%20un%20kit%20de%20Head%20Butt';
+    // Page-specific
+    st('txt-page-title', s[document.body.dataset.page + 'Title'] || null);
+    st('txt-page-eyebrow', s[document.body.dataset.page + 'Eyebrow'] || null);
+    // About page specific
+    st('txt-about-hero-title', s.aboutTitle);
+    st('txt-about-hero-sub', s.aboutBody1);
+    st('txt-about-body1', s.aboutBody1);
+    st('txt-about-body2', s.aboutBody2);
+    // Stats on other pages
+    st('txt-stat1-num', s.stat1Num); st('txt-stat1-label', s.stat1Label);
+    st('txt-stat2-num', s.stat2Num); st('txt-stat2-label', s.stat2Label);
+    st('txt-stat3-num', s.stat3Num); st('txt-stat3-label', s.stat3Label);
+    st('txt-stat4-num', s.stat4Num); st('txt-stat4-label', s.stat4Label);
+    // Newsletter
+    st('txt-newsletter-title', s.newsletterTitle);
+    st('txt-newsletter-sub', s.newsletterSub);
+  } catch(e) {}
+})();
+</script>
 </body>
 </html>
