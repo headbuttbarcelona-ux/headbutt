@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editorial — HEAD BUTT Vintage Football Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #298E3A;
+    --blue: #0A477D;
+    --black: #000000;
+    --white: #FFFFFF;
+    --cream: #F5F2EC;
+    --gray: #888880;
+    --dark-gray: #1A1A1A;
+    --light-gray: #E8E5DE;
+    --red: #C8001E;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'Space Grotesk', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --bg: var(--white);
+    --text: var(--black);
+    --surface: var(--cream);
+    --border: #D0CDC6;
+    --muted: #666660;
+  }
+  [data-theme="dark"] {
+    --bg: #0A0A0A;
+    --text: #F0EDE6;
+    --surface: #141414;
+    --border: #2A2A2A;
+    --muted: #888880;
+    --cream: #141414;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    transition: background 0.3s, color 0.3s;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 64px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    transition: background 0.3s;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    letter-spacing: 0.05em;
+  }
+  .logo-circle {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: white;
+    letter-spacing: 0.05em;
+  }
+  .logo-text { line-height: 1; }
+  .logo-sub { font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: 0.2em; opacity: 0.5; text-transform: uppercase; }
+  .nav-links { display: flex; align-items: center; gap: 2rem; }
+  .nav-links a { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--green); }
+  .btn-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text);
+    transition: background 0.2s, border-color 0.2s;
+    font-size: 1rem;
+  }
+  .btn-icon:hover { background: var(--surface); border-color: var(--text); }
+
+  /* HERO EDITORIAL */
+  .editorial-hero {
+    margin-top: 64px;
+    background: var(--dark-gray);
+    color: white;
+    padding: 6rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .editorial-hero::before {
+    content: 'EDITORIAL';
+    position: absolute;
+    right: -2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-display);
+    font-size: 20vw;
+    line-height: 1;
+    opacity: 0.04;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .editorial-hero-content { max-width: 600px; }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before { content: ''; width: 30px; height: 1px; background: var(--green); }
+  .editorial-hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 0.9;
+    margin-bottom: 2rem;
+  }
+  .editorial-hero-desc {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.8;
+    max-width: 480px;
+  }
+  .editorial-hero-meta {
+    display: flex;
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+  .hero-stat-num { font-family: var(--font-display); font-size: 2.5rem; line-height: 1; }
+  .hero-stat-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.4; }
+
+  /* SECTION */
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-eyebrow::before { content: '//'; color: var(--green); }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+    gap: 2rem;
+  }
+  .btn-link {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 6px;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+    transition: color 0.2s;
+    color: var(--text);
+    width: fit-content;
+    white-space: nowrap;
+  }
+  .btn-link:hover { color: var(--green); }
+
+  /* EDITORIAL MAIN GRID */
+  .editorial-section { padding: 5rem 2rem; }
+  .editorial-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    background: var(--border);
+  }
+  .editorial-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+    cursor: pointer;
+  }
+  .editorial-card.tall { grid-row: span 2; }
+  .editorial-card-img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    display: block;
+    filter: contrast(1.1) saturate(0.9);
+    transition: transform 0.6s;
+    background: var(--surface);
+    min-height: 300px;
+  }
+  .editorial-card.tall .editorial-card-img { aspect-ratio: unset; height: 100%; min-height: 500px; }
+  .editorial-card:hover .editorial-card-img { transform: scale(1.03); }
+  .editorial-card-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 2rem;
+    background: linear-gradient(transparent, rgba(0,0,0,0.85));
+    color: white;
+  }
+  .editorial-tag {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .editorial-title {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .editorial-desc {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    line-height: 1.5;
+  }
+
+  /* THREE COLUMNS */
+  .editorial-three {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+  }
+
+  /* FULL BLEED FEATURE */
+  .editorial-full {
+    position: relative;
+    overflow: hidden;
+    background: var(--dark-gray);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 500px;
+  }
+  .editorial-full-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.1) saturate(0.85);
+    opacity: 0.7;
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s;
+    background: #1A1A1A;
+  }
+  .editorial-full:hover .editorial-full-img { transform: scale(1.03); }
+  .editorial-full-content {
+    position: relative;
+    z-index: 2;
+    padding: 4rem;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: linear-gradient(to right, rgba(0,0,0,0.85) 0%, transparent 100%);
+  }
+  .editorial-full-issue {
+    font-family: var(--font-display);
+    font-size: 8rem;
+    line-height: 1;
+    opacity: 0.08;
+    position: absolute;
+    top: 2rem;
+    left: 4rem;
+  }
+
+  /* QUOTE STRIP */
+  .quote-strip {
+    background: var(--green);
+    color: white;
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+  .quote-text {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    max-width: 900px;
+    margin: 0 auto 1.5rem;
+  }
+  .quote-attr {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  /* MARQUEE */
+  .marquee-strip {
+    background: var(--text);
+    color: var(--bg);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .marquee-track { display: inline-flex; animation: marquee 25s linear infinite; }
+  .marquee-item { font-family: var(--font-display); font-size: 1.1rem; letter-spacing: 0.1em; padding: 0 2rem; display: inline-flex; align-items: center; gap: 1.5rem; }
+  .marquee-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; }
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+
+
+  /* FOOTER */
+  footer {
+    background: var(--text);
+    color: var(--bg);
+    padding: 4rem 2rem 2rem;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand-desc { font-size: 0.85rem; opacity: 0.5; line-height: 1.7; margin-top: 1rem; max-width: 260px; }
+  .footer-col-title { font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.1em; margin-bottom: 1rem; opacity: 0.4; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { font-size: 0.85rem; opacity: 0.7; transition: opacity 0.2s; }
+  .footer-links a:hover { opacity: 1; }
+  .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); }
+  .footer-copy { font-size: 0.75rem; opacity: 0.4; font-family: var(--font-mono); }
+  .footer-social { display: flex; gap: 1rem; }
+  .footer-social a { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; transition: border-color 0.2s, opacity 0.2s; opacity: 0.6; }
+  .footer-social a:hover { opacity: 1; border-color: rgba(255,255,255,0.5); }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .editorial-grid { grid-template-columns: 1fr; }
+    .editorial-card.tall { grid-row: span 1; }
+    .editorial-card.tall .editorial-card-img { min-height: 350px; }
+    .editorial-three { grid-template-columns: 1fr; }
+    .editorial-full { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .editorial-hero { flex-direction: column; gap: 2rem; }
+  }
+  @media (max-width: 540px) {
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-circle">HB</div>
+    <div>
+      <div class="logo-text">HEAD BUTT</div>
+      <div class="logo-sub">Vintage Archive</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html#shop">Shop</a>
+    <a href="editorial.html" class="active">Editorial</a>
+    <a href="blog.html">Blog</a>
+    <a href="about.html">About</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:1rem">
+    <button class="btn-icon" onclick="toggleTheme()" title="Toggle theme">◐</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="editorial-hero">
+  <div class="editorial-hero-content">
+    <div class="hero-eyebrow">Visual Archive</div>
+    <h1 class="editorial-hero-title">Editorial</h1>
+    <p class="editorial-hero-desc">Where football history meets visual culture. Stories told through fabrics, badges, and the people who wore them.</p>
+    <div class="editorial-hero-meta">
+      <div>
+        <div class="hero-stat-num">18+</div>
+        <div class="hero-stat-label">Stories</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">6</div>
+        <div class="hero-stat-label">Issues</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">3</div>
+        <div class="hero-stat-label">Series</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span class="marquee-item">VISUAL ARCHIVE <span class="marquee-dot"></span></span>
+    <span class="marquee-item">CULTURE &amp; IDENTITY <span class="marquee-dot"></span></span>
+    <span class="marquee-item">NERAZZURRI FOREVER <span class="marquee-dot"></span></span>
+    <span class="marquee-item">WOMEN WEAR HISTORY <span class="marquee-dot"></span></span>
+    <span class="marquee-item">SEVEN KITS ONE CIRCLE <span class="marquee-dot"></span></span>
+    <span class="marquee-item">VISUAL ARCHIVE <span class="marquee-dot"></span></span>
+    <span class="marquee-item">CULTURE &amp; IDENTITY <span class="marquee-dot"></span></span>
+    <span class="marquee-item">NERAZZURRI FOREVER <span class="marquee-dot"></span></span>
+    <span class="marquee-item">WOMEN WEAR HISTORY <span class="marquee-dot"></span></span>
+    <span class="marquee-item">SEVEN KITS ONE CIRCLE <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- MAIN EDITORIAL GRID -->
+<section class="editorial-section">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Latest Issue</div>
+      <h2 class="section-title">Culture</h2>
+    </div>
+    <a href="blog.html" class="btn-link">Read all stories →</a>
+  </div>
+  <div class="editorial-grid">
+    <div class="editorial-card tall">
+      <div class="editorial-card-img" style="background:linear-gradient(135deg,#0A477D 0%,#1A1A1A 100%);min-height:500px"></div>
+      <div class="editorial-card-overlay">
+        <span class="editorial-tag">Inter Milan — Community</span>
+        <div class="editorial-title">Nerazzurri Forever</div>
+        <p class="editorial-desc">When a shirt becomes a second skin. The cult of vintage Inter in urban Europe.</p>
+      </div>
+    </div>
+    <div class="editorial-card">
+      <div class="editorial-card-img" style="background:linear-gradient(135deg,#8B0000 0%,#1A1A1A 100%);min-height:280px"></div>
+      <div class="editorial-card-overlay">
+        <span class="editorial-tag">Style — 2024</span>
+        <div class="editorial-title">Women Wear History</div>
+        <p class="editorial-desc">Arsenal's away kit as cultural object.</p>
+      </div>
+    </div>
+    <div class="editorial-card">
+      <div class="editorial-card-img" style="background:linear-gradient(135deg,#298E3A 0%,#1A1A1A 100%);min-height:280px"></div>
+      <div class="editorial-card-overlay">
+        <span class="editorial-tag">Drop Culture</span>
+        <div class="editorial-title">Seven Kits, One Circle</div>
+        <p class="editorial-desc">When football aesthetics meet streetwear.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE STRIP -->
+<div class="quote-strip">
+  <p class="quote-text">"The shirt is not just fabric. It is the flag of a story no one asked to be told but everyone needed to hear."</p>
+  <p class="quote-attr">// Head Butt Manifesto, 2024</p>
+</div>
+
+<!-- SECOND GRID: THREE COLUMNS -->
+<section class="editorial-section">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Archive Series</div>
+      <h2 class="section-title">Identity</h2>
+    </div>
+  </div>
+  <div class="editorial-three">
+    <div class="editorial-card">
+      <div class="editorial-card-img" style="background:linear-gradient(135deg,#1A1A2E 0%,#16213E 100%);aspect-ratio:3/4;min-height:380px"></div>
+      <div class="editorial-card-overlay">
+        <span class="editorial-tag">Argentina — 1986</span>
+        <div class="editorial-title">The Hand and the Goal</div>
+        <p class="editorial-desc">Two moments. One shirt. The weight of an entire nation's memory.</p>
+      </div>
+    </div>
+    <div class="editorial-card">
+      <div class="editorial-card-img" style="background:linear-gradient(135deg,#2C1810 0%,#4A2C1A 100%);aspect-ratio:3/4;min-height:380px"></div>
+      <div class="editorial-card-overlay">
+        <span class="editorial-tag">Holland — 1988</span>
+        <div class="editorial-title">Total Football, Total Orange</div>
+        <p class="editorial-desc">How a color became a philosophy and a philosophy became a dynasty.</p>
+      </div>
+    </div>
+    <div class="editorial-card">
+      <div class="editorial-card-img" style="background:linear-gradient(135deg,#0D1B2A 0%,#1B2A3B 100%);aspect-ratio:3/4;min-height:380px"></div>
+      <div class="editorial-card-overlay">
+        <span class="editorial-tag">Milan — 1993</span>
+        <div class="editorial-title">Invincibili</div>
+        <p class="editorial-desc">The year Sacchi's men didn't lose a single game. The kits that wore that record.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FULL BLEED FEATURE -->
+<div class="editorial-full">
+  <div class="editorial-full-img" style="background:linear-gradient(135deg,#1A1A1A 0%,#298E3A 100%)"></div>
+  <div class="editorial-full-content">
+    <div class="editorial-full-issue">06</div>
+    <span class="editorial-tag">Collector's Series — Issue 06</span>
+    <div class="editorial-title" style="font-family:var(--font-display);font-size:clamp(2rem,5vw,4.5rem);line-height:1;margin-bottom:1.5rem">The Rarest<br>Shirts on Earth</div>
+    <p style="font-size:0.9rem;opacity:0.7;line-height:1.8;max-width:500px;margin-bottom:2rem">Six shirts that exist in fewer than ten copies. We tracked them down across five countries to tell their stories.</p>
+    <a href="blog.html" class="btn-link" style="color:white;border-bottom-color:rgba(255,255,255,0.4)">Read the full story →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="nav-logo" style="margin-bottom:1rem">
+        <div class="logo-circle" style="background:var(--green)">HB</div>
+        <div>
+          <div class="logo-text" style="color:white">HEAD BUTT</div>
+          <div class="logo-sub">Vintage Archive</div>
+        </div>
+      </div>
+      <p class="footer-brand-desc">Every shirt is a story. Every badge is a battle. Vintage football kits curated for those who understand the game beyond the pitch.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <ul class="footer-links">
+        <li><a href="index.html">All Kits</a></li>
+        <li><a href="index.html">By Decade</a></li>
+        <li><a href="index.html">By League</a></li>
+        <li><a href="index.html">Rare Pieces</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Info</div>
+      <ul class="footer-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="editorial.html">Editorial</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="#">Shipping</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="#">hello@headbutt.store</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Depop</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2024 HEAD BUTT VINTAGE — ALL RIGHTS RESERVED</span>
+    <div class="footer-social">
+      <a href="#" title="Instagram">IG</a>
+      <a href="#" title="TikTok">TT</a>
+      <a href="#" title="Depop">DP</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleTheme() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? '' : 'dark');
+  }
+
+</script>
+</body>
+</html>

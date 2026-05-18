@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — HEAD BUTT Vintage Football Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #298E3A;
+    --blue: #0A477D;
+    --black: #000000;
+    --white: #FFFFFF;
+    --cream: #F5F2EC;
+    --gray: #888880;
+    --dark-gray: #1A1A1A;
+    --light-gray: #E8E5DE;
+    --red: #C8001E;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'Space Grotesk', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --bg: var(--white);
+    --text: var(--black);
+    --surface: var(--cream);
+    --border: #D0CDC6;
+    --muted: #666660;
+  }
+  [data-theme="dark"] {
+    --bg: #0A0A0A;
+    --text: #F0EDE6;
+    --surface: #141414;
+    --border: #2A2A2A;
+    --muted: #888880;
+    --cream: #141414;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    transition: background 0.3s, color 0.3s;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 64px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    transition: background 0.3s;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    letter-spacing: 0.05em;
+  }
+  .logo-circle {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: white;
+    letter-spacing: 0.05em;
+  }
+  .logo-text { line-height: 1; }
+  .logo-sub { font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: 0.2em; opacity: 0.5; text-transform: uppercase; }
+  .nav-links { display: flex; align-items: center; gap: 2rem; }
+  .nav-links a { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--green); }
+  .btn-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text);
+    transition: background 0.2s, border-color 0.2s;
+    font-size: 1rem;
+  }
+  .btn-icon:hover { background: var(--surface); border-color: var(--text); }
+
+  /* HERO */
+  .about-hero {
+    margin-top: 64px;
+    min-height: 70vh;
+    background: var(--green);
+    display: flex;
+    align-items: center;
+    padding: 6rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 80px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 80px);
+  }
+  .about-hero-circle {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50vmin; height: 50vmin;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.08);
+    pointer-events: none;
+  }
+  .about-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before { content: ''; width: 40px; height: 1px; background: rgba(255,255,255,0.4); }
+  .about-hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 12vw, 10rem);
+    line-height: 0.88;
+    color: white;
+    margin-bottom: 3rem;
+  }
+  .about-hero-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 500px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* SECTION SHARED */
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-eyebrow::before { content: '//'; color: var(--green); }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 28px;
+    height: 48px;
+    background: var(--text);
+    color: var(--bg);
+    border: none;
+    border-radius: 100px;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
+  .btn-link {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 6px;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+    transition: color 0.2s;
+    color: var(--text);
+    width: fit-content;
+  }
+  .btn-link:hover { color: var(--green); }
+
+  /* STORY SECTION */
+  .story-section {
+    padding: 6rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .story-body p {
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+  }
+  .story-img-wrap {
+    position: relative;
+  }
+  .story-img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .story-img-accent {
+    position: absolute;
+    bottom: -1.5rem;
+    left: -1.5rem;
+    width: 120px;
+    height: 120px;
+    background: var(--green);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+  }
+  .story-img-accent-num { font-family: var(--font-display); font-size: 2rem; line-height: 1; }
+  .story-img-accent-label { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.8; margin-top: 4px; }
+
+  /* STATS STRIP */
+  .stats-strip {
+    background: var(--green);
+    color: white;
+    padding: 4rem 2rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    text-align: center;
+  }
+  .stat-item-num { font-family: var(--font-display); font-size: 3.5rem; line-height: 1; margin-bottom: 8px; }
+  .stat-item-label { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.7; }
+
+  /* MANIFESTO */
+  .manifesto-section {
+    background: var(--dark-gray);
+    color: white;
+    padding: 6rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .manifesto-section::before {
+    content: 'WHY';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-display);
+    font-size: 30vw;
+    opacity: 0.03;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .manifesto-items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4rem;
+    max-width: 1000px;
+    margin: 4rem auto 0;
+    position: relative;
+    z-index: 2;
+    text-align: left;
+  }
+  .manifesto-num {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    color: var(--green);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .manifesto-heading {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.02em;
+  }
+  .manifesto-text {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.8;
+  }
+
+  /* VALUES */
+  .values-section {
+    padding: 6rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    margin-top: 3rem;
+  }
+  .value-card {
+    background: var(--bg);
+    padding: 3rem;
+    position: relative;
+  }
+  .value-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--green);
+    transition: height 0.4s;
+  }
+  .value-card:hover::before { height: 100%; }
+  .value-icon {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    color: var(--green);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+  .value-title {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.02em;
+  }
+  .value-text {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* TEAM / FOUNDER */
+  .founder-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 6rem 2rem;
+  }
+  .founder-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .founder-img {
+    aspect-ratio: 3/4;
+    background: var(--border);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .founder-img-placeholder {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    color: var(--muted);
+    opacity: 0.3;
+  }
+  .founder-tag {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .founder-name {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .founder-role {
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  .founder-quote {
+    font-size: 1.1rem;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--muted);
+    border-left: 2px solid var(--green);
+    padding-left: 1.5rem;
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+
+  /* MARQUEE */
+  .marquee-strip {
+    background: var(--text);
+    color: var(--bg);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 12px 0;
+  }
+  .marquee-track { display: inline-flex; animation: marquee 25s linear infinite; }
+  .marquee-item { font-family: var(--font-display); font-size: 1.1rem; letter-spacing: 0.1em; padding: 0 2rem; display: inline-flex; align-items: center; gap: 1.5rem; }
+  .marquee-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; }
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+
+
+  /* FOOTER */
+  footer {
+    background: var(--text);
+    color: var(--bg);
+    padding: 4rem 2rem 2rem;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand-desc { font-size: 0.85rem; opacity: 0.5; line-height: 1.7; margin-top: 1rem; max-width: 260px; }
+  .footer-col-title { font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.1em; margin-bottom: 1rem; opacity: 0.4; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { font-size: 0.85rem; opacity: 0.7; transition: opacity 0.2s; }
+  .footer-links a:hover { opacity: 1; }
+  .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); }
+  .footer-copy { font-size: 0.75rem; opacity: 0.4; font-family: var(--font-mono); }
+  .footer-social { display: flex; gap: 1rem; }
+  .footer-social a { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; transition: border-color 0.2s, opacity 0.2s; opacity: 0.6; }
+  .footer-social a:hover { opacity: 1; border-color: rgba(255,255,255,0.5); }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .story-section { grid-template-columns: 1fr; gap: 3rem; }
+    .story-img-wrap { display: none; }
+    .stats-strip { grid-template-columns: repeat(2, 1fr); }
+    .manifesto-items { grid-template-columns: 1fr; gap: 3rem; }
+    .values-grid { grid-template-columns: 1fr; }
+    .founder-inner { grid-template-columns: 1fr; }
+    .founder-img { max-width: 220px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 540px) {
+    .stats-strip { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-circle">HB</div>
+    <div>
+      <div class="logo-text">HEAD BUTT</div>
+      <div class="logo-sub">Vintage Archive</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html#shop">Shop</a>
+    <a href="editorial.html">Editorial</a>
+    <a href="blog.html">Blog</a>
+    <a href="about.html" class="active">About</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:1rem">
+    <button class="btn-icon" onclick="toggleTheme()" title="Toggle theme">◐</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="about-hero">
+  <div class="about-hero-circle"></div>
+  <div class="about-hero-content">
+    <div class="hero-eyebrow">Who We Are</div>
+    <h1 class="about-hero-title">More Than<br>a Shirt.</h1>
+    <p class="about-hero-sub">Head Butt isn't a shop. It's an archive. We collect the garments that carried history — from the terraces of San Siro to the streets of Buenos Aires.</p>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span class="marquee-item">EVERY SHIRT IS A STORY <span class="marquee-dot"></span></span>
+    <span class="marquee-item">EVERY BADGE IS A BATTLE <span class="marquee-dot"></span></span>
+    <span class="marquee-item">AUTHENTICATED &amp; CURATED <span class="marquee-dot"></span></span>
+    <span class="marquee-item">FROM THE ARCHIVE <span class="marquee-dot"></span></span>
+    <span class="marquee-item">SINCE 2020 <span class="marquee-dot"></span></span>
+    <span class="marquee-item">EVERY SHIRT IS A STORY <span class="marquee-dot"></span></span>
+    <span class="marquee-item">EVERY BADGE IS A BATTLE <span class="marquee-dot"></span></span>
+    <span class="marquee-item">AUTHENTICATED &amp; CURATED <span class="marquee-dot"></span></span>
+    <span class="marquee-item">FROM THE ARCHIVE <span class="marquee-dot"></span></span>
+    <span class="marquee-item">SINCE 2020 <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- STORY SECTION -->
+<div class="story-section">
+  <div class="story-body">
+    <div class="section-eyebrow">Our Story</div>
+    <h2 class="section-title" style="margin-bottom:2rem">The Archive</h2>
+    <p>Head Butt isn't a shop. It's an archive. We collect the garments that carried history — from the terraces of San Siro to the streets of Buenos Aires. Each piece is authenticated, catalogued, and given the narrative it deserves.</p>
+    <p>Football is a language of identity. The shirt is its alphabet. When you wear a vintage kit, you wear someone else's memory, someone else's Sunday, someone else's heartbreak. That's what we're selling.</p>
+    <p>We started as collectors. We became curators. Now we're archivists of a game that never stops generating culture, even long after the final whistle.</p>
+    <a href="index.html" class="btn-primary" style="margin-top:1rem">Browse the Archive →</a>
+  </div>
+  <div class="story-img-wrap">
+    <div class="story-img" style="display:flex;align-items:center;justify-content:center">
+      <span style="font-family:var(--font-display);font-size:8rem;opacity:0.12;line-height:1">HB</span>
+    </div>
+    <div class="story-img-accent">
+      <div class="story-img-accent-num">200+</div>
+      <div class="story-img-accent-label">Kits in Archive</div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div>
+    <div class="stat-item-num">200+</div>
+    <div class="stat-item-label">Pieces Archived</div>
+  </div>
+  <div>
+    <div class="stat-item-num">1980</div>
+    <div class="stat-item-label">Earliest Piece</div>
+  </div>
+  <div>
+    <div class="stat-item-num">60+</div>
+    <div class="stat-item-label">Clubs Represented</div>
+  </div>
+  <div>
+    <div class="stat-item-num">100%</div>
+    <div class="stat-item-label">Authenticated</div>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<div class="manifesto-section">
+  <div style="position:relative;z-index:2">
+    <div class="hero-eyebrow" style="color:var(--green);justify-content:center">Why We Do This</div>
+    <h2 class="section-title" style="color:white;text-align:center">The Manifesto</h2>
+  </div>
+  <div class="manifesto-items">
+    <div>
+      <div class="manifesto-num">01</div>
+      <div class="manifesto-heading">Authenticity Above All</div>
+      <p class="manifesto-text">Every piece we list has been verified by hand. No replicas. No ambiguity. If it passed our process, it's real.</p>
+    </div>
+    <div>
+      <div class="manifesto-num">02</div>
+      <div class="manifesto-heading">Stories, Not Just Shirts</div>
+      <p class="manifesto-text">A shirt without context is just fabric. We research every piece — the season, the player, the moment it witnessed.</p>
+    </div>
+    <div>
+      <div class="manifesto-num">03</div>
+      <div class="manifesto-heading">The Game Beyond the Pitch</div>
+      <p class="manifesto-text">Football is culture, identity, and memory. We exist at that intersection, not just in the shop.</p>
+    </div>
+  </div>
+</div>
+
+<!-- VALUES -->
+<div class="values-section">
+  <div class="section-eyebrow">What We Stand For</div>
+  <h2 class="section-title" style="margin-bottom:0">Our Values</h2>
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-icon">①</div>
+      <div class="value-title">Curation Over Volume</div>
+      <p class="value-text">We don't list everything we find. We list what deserves to be preserved. Quality over quantity, every time.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">②</div>
+      <div class="value-title">Transparency Always</div>
+      <p class="value-text">Every flaw, every repair, every detail — disclosed. We believe collectors deserve the full picture.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">③</div>
+      <div class="value-title">Community First</div>
+      <p class="value-text">We learn from our community of collectors, historians, and supporters. The archive grows because of them.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">④</div>
+      <div class="value-title">Football as Culture</div>
+      <p class="value-text">The beautiful game is more than ninety minutes. It's art, identity, memory. We treat it accordingly.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOUNDER -->
+<div class="founder-section">
+  <div class="founder-inner">
+    <div class="founder-img">
+      <div class="founder-img-placeholder">HB</div>
+    </div>
+    <div>
+      <span class="founder-tag">// Founder</span>
+      <div class="founder-name">The Curator</div>
+      <div class="founder-role">Founder &amp; Head Archivist</div>
+      <blockquote class="founder-quote">
+        "I grew up watching football through a small screen in a small apartment. The shirts I collected weren't just kits — they were windows into a world I desperately wanted to be part of. Head Butt is my way of sharing those windows."
+      </blockquote>
+      <a href="blog.html" class="btn-link">Read our stories →</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="nav-logo" style="margin-bottom:1rem">
+        <div class="logo-circle" style="background:var(--green)">HB</div>
+        <div>
+          <div class="logo-text" style="color:white">HEAD BUTT</div>
+          <div class="logo-sub">Vintage Archive</div>
+        </div>
+      </div>
+      <p class="footer-brand-desc">Every shirt is a story. Every badge is a battle. Vintage football kits curated for those who understand the game beyond the pitch.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <ul class="footer-links">
+        <li><a href="index.html">All Kits</a></li>
+        <li><a href="index.html">By Decade</a></li>
+        <li><a href="index.html">By League</a></li>
+        <li><a href="index.html">Rare Pieces</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Info</div>
+      <ul class="footer-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="editorial.html">Editorial</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="#">Shipping</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="#">hello@headbutt.store</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Depop</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2024 HEAD BUTT VINTAGE — ALL RIGHTS RESERVED</span>
+    <div class="footer-social">
+      <a href="#" title="Instagram">IG</a>
+      <a href="#" title="TikTok">TT</a>
+      <a href="#" title="Depop">DP</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleTheme() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? '' : 'dark');
+  }
+
+</script>
+</body>
+</html>

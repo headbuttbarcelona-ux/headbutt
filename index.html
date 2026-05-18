@@ -147,21 +147,43 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 2rem 2rem 2.5rem;
+    padding: 0;
     margin-top: 64px;
+    width: 100%;
     background: var(--green);
   }
   .hero-bg {
     position: absolute;
     inset: 0;
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
-  .hero-bg-img {
+
+  .hero-bg-inner {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.15;
-    filter: grayscale(1) contrast(1.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .hero-bg-img {
+    position: relative;
+    width: auto;
+    height: auto;
+    max-width: calc(100% - 8vw);
+    max-height: calc(100vh - 160px);
+    object-fit: contain;
+    object-position: center;
+    display: block;
+  }
+
+  .hero-content,
+  .hero-stat-row,
+  .scroll-indicator {
+    display: none !important;
   }
   .hero-pitch-lines {
     position: absolute;
@@ -205,6 +227,9 @@
     width: 100%;
     max-width: 900px;
     margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
   }
   .hero-eyebrow {
@@ -699,8 +724,6 @@
   .blog-meta { font-size: 0.7rem; color: var(--muted); display: flex; align-items: center; gap: 12px; }
   .blog-meta::before { content: '—'; }
 
-  /* ─── NEWSLETTER ─── */
-
   /* ─── FOOTER ─── */
   footer {
     background: var(--text);
@@ -1028,10 +1051,10 @@
     </div>
   </a>
   <div class="nav-links">
-    <a href="#" onclick="showPage('home'); scrollToSection('shop')">Shop</a>
-    <a href="#" onclick="showPage('home'); scrollToSection('editorial')">Editorial</a>
-    <a href="#" onclick="showPage('blog')">Blog</a>
-    <a href="#" onclick="showPage('home'); scrollToSection('about')">About</a>
+    <a href="#shop">Shop</a>
+    <a href="editorial.html">Editorial</a>
+    <a href="blog.html">Blog</a>
+    <a href="about.html">About</a>
     <a href="mailto:headbuttbarcelona@gmail.com">Contact</a>
   </div>
   <div class="nav-actions">
@@ -1052,22 +1075,18 @@
     <!-- HERO -->
   <section class="hero">
     <div class="hero-bg">
+      <img class="hero-bg-img" src="./hero-image.png" alt="Hero image">
       <div class="hero-pitch-lines"></div>
       <div class="hero-circle"></div>
       <div class="hero-center-line"></div>
     </div>
+    <!-- hero text removed to display only the centered image
     <div class="hero-content">
       <div class="hero-eyebrow" id="hero-eyebrow">Archive — Est. 2026 — Barcelona — Vintage Football</div>
       <div class="hero-title" id="hero-title">HEAD<br>BUTT</div>
       <p class="hero-subtitle" id="hero-subtitle">Where shirts become stories. Every thread holds a memory, every badge a battle. Rare vintage football kits curated for those who understand the game beyond the pitch.</p>
-      <div class="hero-cta-row">
-        <a class="btn-primary" href="mailto:headbuttbarcelona@gmail.com">Contact</a>
-        <button class="btn-ghost" onclick="showPage('blog')">News</button>
-      </div>
     </div>
-    <div class="hero-figure">
-      <img id="hero-img" src="" alt="Hero photograph">
-    </div>
+    -->
     <div class="hero-stat-row">
       <div class="hero-stat">
         <div class="hero-stat-num" id="stat-items">200+</div>
@@ -1235,18 +1254,6 @@
       <!-- injected -->
     </div>
   </section>
-
-  <!-- NEWSLETTER -->
-  <div class="newsletter">
-    <div class="newsletter-eyebrow">// Stay Close</div>
-    <h2 class="newsletter-title">Drop Alerts.<br>Archive Access.</h2>
-    <p class="newsletter-sub">Join the list. Be the first to know when rare pieces land — before anyone else gets a chance.</p>
-    <form class="newsletter-form" onsubmit="handleNewsletter(event)">
-      <input type="email" placeholder="your@email.com">
-      <button type="submit">Subscribe</button>
-    </form>
-  </div>
-
 </div><!-- /page-home -->
 
 <!-- BLOG PAGE -->
@@ -1257,15 +1264,6 @@
     <div class="blog-grid" id="blog-grid">
       <!-- injected -->
     </div>
-  </div>
-  <div class="newsletter" style="margin-top:4rem">
-    <div class="newsletter-eyebrow">// Stay Close</div>
-    <h2 class="newsletter-title">Stories in your inbox.</h2>
-    <p class="newsletter-sub">Every drop. Every editorial. Every untold story from the archives.</p>
-    <form class="newsletter-form" onsubmit="handleNewsletter(event)">
-      <input type="email" placeholder="your@email.com">
-      <button type="submit">Subscribe</button>
-    </form>
   </div>
 </div>
 
@@ -1362,7 +1360,7 @@
       <span class="cart-total-label">Total</span>
       <span class="cart-total-price" id="cart-total">€0</span>
     </div>
-    <button class="btn-checkout">Proceed to Checkout</button>
+    <button class="btn-checkout" onclick="openCheckoutModal()">Proceed to Checkout</button>
   </div>
 </div>
 
@@ -1933,13 +1931,6 @@ function renderBlogPage() {
   `).join('');
 }
 
-// ─── NEWSLETTER ───
-function handleNewsletter(e) {
-  e.preventDefault();
-  showToast('You\'re in. Drop alerts incoming.');
-  e.target.reset();
-}
-
 // ─── ADMIN ───
 let adminAuthed = false;
 let editingBlogId = null;
@@ -2171,6 +2162,19 @@ function toggleMobileNav() {
 }
 
 // ─── TOAST ───
+
+function openCheckoutModal() {
+  const modal = document.getElementById('checkout-modal');
+  modal.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCheckoutModal() {
+  const modal = document.getElementById('checkout-modal');
+  modal.style.display = 'none';
+  document.body.style.overflow = '';
+}
+
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
@@ -2181,5 +2185,98 @@ function showToast(msg) {
 // ─── KICK OFF ───
 init();
 </script>
+
+<!-- CHECKOUT COMING SOON MODAL -->
+<div id="checkout-modal" onclick="if(event.target===this)closeCheckoutModal()" style="
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:500;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(6px);
+  align-items:center;
+  justify-content:center;
+  padding:2rem;
+">
+  <div style="
+    background:var(--bg);
+    border:1px solid var(--border);
+    max-width:480px;
+    width:100%;
+    padding:3rem;
+    position:relative;
+    text-align:center;
+  ">
+    <button onclick="closeCheckoutModal()" style="
+      position:absolute;top:1rem;right:1rem;
+      width:32px;height:32px;
+      border:1px solid var(--border);
+      background:transparent;
+      cursor:pointer;
+      font-size:1rem;
+      color:var(--text);
+      display:flex;align-items:center;justify-content:center;
+      border-radius:50%;
+    ">✕</button>
+    <div style="
+      font-family:var(--font-display);
+      font-size:3.5rem;
+      color:var(--green);
+      line-height:1;
+      margin-bottom:1.5rem;
+    ">HB</div>
+    <h2 style="
+      font-family:var(--font-display);
+      font-size:1.8rem;
+      line-height:1.1;
+      margin-bottom:1rem;
+    ">Coming Soon<br>Online</h2>
+    <p style="
+      font-size:0.85rem;
+      color:var(--muted);
+      line-height:1.8;
+      margin-bottom:2rem;
+    ">Online checkout isn't available yet — but you can find us in person.<br>Come visit the archive.</p>
+    <div style="
+      border:1px solid var(--border);
+      padding:1.5rem;
+      margin-bottom:2rem;
+      text-align:left;
+    ">
+      <div style="
+        font-family:var(--font-mono);
+        font-size:0.6rem;
+        letter-spacing:0.25em;
+        text-transform:uppercase;
+        color:var(--green);
+        margin-bottom:0.75rem;
+      ">// Our Store</div>
+      <div style="
+        font-family:var(--font-display);
+        font-size:1.3rem;
+        margin-bottom:0.4rem;
+      ">Head Butt Vintage</div>
+      <div style="font-size:0.85rem;color:var(--muted);line-height:1.7;">
+        Barcelona, Spain<br>
+        <span style="color:var(--text)">hello@headbutt.store</span>
+      </div>
+    </div>
+    <button onclick="closeCheckoutModal()" style="
+      width:100%;
+      height:48px;
+      background:var(--text);
+      color:var(--bg);
+      border:none;
+      border-radius:100px;
+      font-family:var(--font-body);
+      font-size:0.8rem;
+      font-weight:700;
+      letter-spacing:0.1em;
+      text-transform:uppercase;
+      cursor:pointer;
+      transition:opacity 0.2s;
+    " onmouseover="this.style.opacity=0.8" onmouseout="this.style.opacity=1">Got it</button>
+  </div>
+</div>
 </body>
 </html>
